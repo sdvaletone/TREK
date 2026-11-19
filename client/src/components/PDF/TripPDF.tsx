@@ -5,7 +5,7 @@ import type { Trip, Day, Place, Category, AssignmentsMap, Assignment, DayNote, D
 import { isDayInAccommodationRange, getDayOrder } from '../../utils/dayOrder'
 import { hidesOnMiddleDay, getTransportForDay, getMergedItems, getSpanPhase, getDisplayTimeForDay } from '../../utils/dayMerge'
 import { pdfSwitchOn } from '../../utils/pdfSwitch'
-import { openPdfPreview, LARGE_TEXT_KEY, PAGE_BREAK_KEY, TRANSPORT_NOTES_KEY, PHOTOS_KEY, OVERVIEW_KEY, COORDINATES_KEY, DETAILS_KEY } from './pdfPreview'
+import { openPdfPreview, DARK_KEY, LARGE_TEXT_KEY, PAGE_BREAK_KEY, TRANSPORT_NOTES_KEY, PHOTOS_KEY, OVERVIEW_KEY, COORDINATES_KEY, DETAILS_KEY } from './pdfPreview'
 import { formatMoneySum, formatClockTime, splitReservationDateTime, type MoneyEntry } from '../../utils/formatters'
 import { useSettingsStore } from '../../store/settingsStore'
 import { useTripStore } from '../../store/tripStore'
@@ -123,6 +123,7 @@ export async function downloadTripPDF({ trip, days, places, assignments: allStor
     breaksPerDay: pdfSwitchOn(PAGE_BREAK_KEY),
     showTransportNotes: pdfSwitchOn(TRANSPORT_NOTES_KEY),
     largeText: pdfSwitchOn(LARGE_TEXT_KEY, false),
+    dark: pdfSwitchOn(DARK_KEY, false),
     photos: pdfSwitchOn(PHOTOS_KEY),
     overview: pdfSwitchOn(OVERVIEW_KEY),
     coordinates: pdfSwitchOn(COORDINATES_KEY),
@@ -418,7 +419,7 @@ export async function downloadTripPDF({ trip, days, places, assignments: allStor
   ]
 
   const html = `<!DOCTYPE html>
-<html lang="${(loc || 'en').split('-')[0]}">
+<html lang="${(loc || 'en').split('-')[0]}"${switches.dark ? ' class="pdf-dark"' : ''}>
 <head>
 <meta charset="UTF-8">
 <base href="${window.location.origin}/">

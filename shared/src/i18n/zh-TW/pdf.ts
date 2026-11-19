@@ -11,6 +11,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': '每天分頁',
   'pdf.transportNotes': '交通備註',
   'pdf.largeText': '大字體',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': '路線總覽',
   'pdf.distanceLabel': '距離',
   'pdf.mapCredit': '國家輪廓：geoBoundaries (CC BY 4.0)',
