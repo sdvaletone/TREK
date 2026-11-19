@@ -12,6 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Her gün için sayfa sonu',
   'pdf.transportNotes': 'Ulaşım notları',
   'pdf.largeText': 'Büyük yazı',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': 'Rota genel görünümü',
   'pdf.distanceLabel': 'Mesafe',
   'pdf.mapCredit': 'Ülke sınırları: geoBoundaries (CC BY 4.0)',

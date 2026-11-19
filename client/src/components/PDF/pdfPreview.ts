@@ -25,6 +25,9 @@ export const TRANSPORT_NOTES_KEY = 'trek_pdf_transport_notes';
  */
 export const LARGE_TEXT_KEY = 'trek_pdf_large_text';
 
+/** Dark pages (NERV fork); off unless turned on. */
+export const DARK_KEY = 'trek_pdf_dark';
+
 /**
  * What the document shows besides the plan itself, each on by default and each a
  * switch in the preview: the photos of the places and stays, the overview pages
@@ -63,6 +66,7 @@ export interface PdfPreviewOptions {
   /** The transport-notes switch only shows when there is a note to hide. */
   hasTransportNotes: boolean;
   largeText: boolean;
+  dark: boolean;
   photos: boolean;
   overview: boolean;
   coordinates: boolean;
@@ -99,6 +103,7 @@ export function openPdfPreview({
   showTransportNotes,
   hasTransportNotes,
   largeText,
+  dark,
   photos,
   overview,
   coordinates,
@@ -140,6 +145,7 @@ export function openPdfPreview({
   settings.innerHTML = [
     previewSwitch('pdf-daybreak-toggle', tr('pdf.pageBreakPerDay'), breaksPerDay),
     previewSwitch('pdf-large-text-toggle', tr('pdf.largeText'), largeText),
+    previewSwitch('pdf-dark-toggle', tr('pdf.darkMode'), dark),
     '<span aria-hidden="true" style="width:1px;align-self:stretch;background:var(--border-primary)"></span>',
     previewSwitch('pdf-overview-toggle', tr('pdf.showOverview'), overview),
     previewSwitch('pdf-photos-toggle', tr('pdf.showPhotos'), photos),
@@ -187,6 +193,10 @@ export function openPdfPreview({
   bodyClass('pdf-daybreak-toggle', PAGE_BREAK_KEY, 'pdf-flow', false);
   bodyClass('pdf-transport-notes-toggle', TRANSPORT_NOTES_KEY, 'pdf-no-transport-notes', false);
   bodyClass('pdf-large-text-toggle', LARGE_TEXT_KEY, 'pdf-large-text', true);
+  wirePreviewSwitch(settings, 'pdf-dark-toggle', (on) => {
+    rememberPdfSwitch(DARK_KEY, on);
+    iframe.contentDocument?.documentElement.classList.toggle('pdf-dark', on);
+  });
   bodyClass('pdf-overview-toggle', OVERVIEW_KEY, 'pdf-no-overview', false);
   bodyClass('pdf-photos-toggle', PHOTOS_KEY, 'pdf-no-photos', false);
   bodyClass('pdf-coordinates-toggle', COORDINATES_KEY, 'pdf-no-coords', false);

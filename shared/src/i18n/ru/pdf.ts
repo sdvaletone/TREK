@@ -12,6 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Разрыв страницы для каждого дня',
   'pdf.transportNotes': 'Заметки к транспорту',
   'pdf.largeText': 'Крупный текст',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': 'Обзор маршрута',
   'pdf.distanceLabel': 'Расстояние',
   'pdf.mapCredit': 'Контуры стран: geoBoundaries (CC BY 4.0)',

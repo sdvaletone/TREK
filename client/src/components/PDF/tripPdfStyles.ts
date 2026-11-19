@@ -15,6 +15,7 @@ import { coverShadeCss } from './tripPdfOverview';
  * over is instant and needs no rebuild:
  *   pdf-flow                days run on instead of each starting a page
  *   pdf-large-text          larger type and darker greys
+ *   pdf-dark (on <html>)    dark pages (NERV fork)
  *   pdf-no-transport-notes  the notes of flights, trains and rentals left out
  *   pdf-no-photos           no photos on the places and stays
  *   pdf-no-overview         no route map, day overview or booking list
@@ -62,6 +63,25 @@ export function tripPdfCss(): string {
     --ink-3: #4b4b55;
     --ink-4: #62626c;
   }
+
+  /* Dark pages (the preview switch puts .pdf-dark on <html>, so the paper behind the
+     @page margins is dark too). The palette is swapped; the cover keeps its own white text. */
+  html.pdf-dark {
+    color-scheme: dark;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --ink-4: #7c8aa0;
+    --hair: #25304a;
+    --paper: #0b1020;
+    --wash: #111a2e;
+    --wash-2: #172036;
+  }
+  html.pdf-dark body.pdf-large-text { --ink-2: #e2e8f0; --ink-3: #cbd5e1; --ink-4: #a8b5c8; }
+  .pdf-dark .cover { --paper: #ffffff; }
+  /* The route map is drawn on light land and sea: invert it, then turn the hue back to keep the route colours. */
+  .pdf-dark .doc-end img { filter: brightness(0) invert(1); }
+  .pdf-dark .trip-map-svg { filter: invert(0.92) hue-rotate(180deg); }
 
   @page { size: A4; margin: 12mm 0 14mm; }
   @page :first { margin: 0; }

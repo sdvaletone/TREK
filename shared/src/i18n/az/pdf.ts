@@ -12,6 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Hər gün üçün yeni səhifə',
   'pdf.transportNotes': 'Nəqliyyat qeydləri',
   'pdf.largeText': 'Böyük mətn',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': 'Marşrutun icmalı',
   'pdf.distanceLabel': 'Məsafə',
   'pdf.mapCredit': 'Ölkə sərhədləri: geoBoundaries (CC BY 4.0)',

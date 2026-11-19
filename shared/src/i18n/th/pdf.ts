@@ -11,6 +11,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'ขึ้นหน้าใหม่ทุกวัน',
   'pdf.transportNotes': 'บันทึกการเดินทาง',
   'pdf.largeText': 'ตัวอักษรขนาดใหญ่',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': 'ภาพรวมเส้นทาง',
   'pdf.distanceLabel': 'ระยะทาง',
   'pdf.mapCredit': 'ขอบเขตประเทศ: geoBoundaries (CC BY 4.0)',

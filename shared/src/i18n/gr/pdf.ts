@@ -12,6 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Αλλαγή σελίδας ανά ημέρα',
   'pdf.transportNotes': 'Σημειώσεις μεταφορών',
   'pdf.largeText': 'Μεγάλο κείμενο',
+  'pdf.darkMode': 'Dark mode', // en-fallback
   'pdf.mapTitle': 'Επισκόπηση διαδρομής',
   'pdf.distanceLabel': 'Απόσταση',
   'pdf.mapCredit': 'Περιγράμματα χωρών: geoBoundaries (CC BY 4.0)',
