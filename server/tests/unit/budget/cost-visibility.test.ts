@@ -72,6 +72,13 @@ describe('cost visibility', () => {
     expect(hiddenUserIdsOf(6)).toEqual([]);
   });
 
+  it('starts with nobody hidden on a database with no trips table, but fails on any other error', async () => {
+    const missing = { getConnection: () => ({ execute: async () => { throw new Error('no such table: trips'); } }) } as unknown as EntityManager;
+    await expect(loadCostVisibility(missing)).resolves.toBeUndefined();
+    const broken = { getConnection: () => ({ execute: async () => { throw new Error('disk I/O error'); } }) } as unknown as EntityManager;
+    await expect(loadCostVisibility(broken)).rejects.toThrow('disk I/O error');
+  });
+
   describe('CostVisibilityGuard', () => {
     const context = (tripId: string, userId: number) =>
       ({

@@ -36,9 +36,19 @@ export function hiddenUserIdsOf(tripId: number | string): number[] {
 
 /** Fills the map from the database. Run once at start-up. */
 export async function loadCostVisibility(em: EntityManager): Promise<void> {
-  const rows = (await em.getConnection().execute(
-    'SELECT id, user_id, cost_hidden_user_ids FROM trips WHERE cost_hidden_user_ids IS NOT NULL',
-  )) as Array<{ id: number; user_id: number; cost_hidden_user_ids: string | null }>;
+  let rows: Array<{ id: number; user_id: number; cost_hidden_user_ids: string | null }>;
+  try {
+    rows = (await em.getConnection().execute(
+      'SELECT id, user_id, cost_hidden_user_ids FROM trips WHERE cost_hidden_user_ids IS NOT NULL',
+    )) as typeof rows;
+  } catch (err) {
+    // A database that has no trips table yet (an app booted before its migrations ran) has no
+    // trips, so nobody is hidden. Any other failure is not swallowed: starting with an empty
+    // map would show hidden costs to the members they were hidden from.
+    if (!/no such table/i.test(String((err as Error)?.message ?? err))) throw err;
+    hiddenByTrip.clear();
+    return;
+  }
   hiddenByTrip.clear();
   for (const row of rows) {
     const ids = parseHiddenUserIds(row.cost_hidden_user_ids).filter((id) => id !== row.user_id);
