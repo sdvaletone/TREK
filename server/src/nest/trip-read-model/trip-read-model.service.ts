@@ -4,6 +4,7 @@ import type { TripsRepository } from '../../db/repositories/Trips.repository';
 import { AccommodationsService } from '../accommodations/accommodations.service';
 import { AddonsService } from '../addons/addons.service';
 import { BudgetService } from '../budget/budget.service';
+import { areCostsHiddenFrom } from '../budget/cost-visibility';
 import { CollabService } from '../collab/collab.service';
 import { DaysService } from '../days/days.service';
 import { FilesService } from '../files/files.service';
@@ -57,16 +58,21 @@ export class TripReadModelService {
 
     const accommodations = await this.accommodations.list(tripId);
 
-    const budgetItems = await this.budget.listBudgetItems(tripId);
+    // A member the owner hid costs from gets an empty, flagged section: no rows and no totals.
+    const costsHidden = areCostsHiddenFrom(tripId, viewerUserId);
+    const budgetItems = costsHidden ? [] : await this.budget.listBudgetItems(tripId);
     // In the trip currency, each row at the rate it was booked at (#2525). A raw sum of
     // total_price added a dollar bill to the euros and called the result euros.
     const tripCurrency = String(trip.currency || 'EUR');
-    const totals = await this.budget.tripTotals(
-      tripId,
-      tripCurrency,
-      await this.budget.ratesForTripTotals(tripId, tripCurrency),
-    );
+    const totals = costsHidden
+      ? { total: 0, byCategory: [], unconverted: [] }
+      : await this.budget.tripTotals(
+          tripId,
+          tripCurrency,
+          await this.budget.ratesForTripTotals(tripId, tripCurrency),
+        );
     const budget = {
+      ...(costsHidden ? { hidden: true } : {}),
       items: budgetItems,
       item_count: budgetItems.length,
       total: totals.total,
@@ -85,7 +91,7 @@ export class TripReadModelService {
       checked: (packingItems as { checked: number }[]).filter((i) => i.checked).length,
     };
 
-    const reservations = await this.reservations.list(tripId);
+    const reservations = await this.reservations.list(tripId, viewerUserId);
     const collab_notes = await this.collab.listNotes(tripId);
 
     return {
@@ -124,8 +130,8 @@ export class TripReadModelService {
       // (#858) never land in this viewer's offline cache.
       packingItems: packingOn ? await this.packing.listItems(tripId, viewerId) : [],
       todoItems: packingOn ? await this.todo.listItems(tripId) : [],
-      budgetItems: (await on(ADDON_IDS.BUDGET)) ? await this.budget.listBudgetItems(tripId) : [],
-      reservations: await this.reservations.list(tripId),
+      budgetItems: (await on(ADDON_IDS.BUDGET)) && !areCostsHiddenFrom(tripId, viewerId) ? await this.budget.listBudgetItems(tripId) : [],
+      reservations: await this.reservations.list(tripId, viewerId),
       files: await this.files.listFiles(tripId, false, !(await on(ADDON_IDS.DOCUMENTS))),
       accommodations: await this.accommodations.list(tripId),
       members: [owner, ...(members || [])].filter(Boolean),

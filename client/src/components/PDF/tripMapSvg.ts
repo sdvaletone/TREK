@@ -103,11 +103,13 @@ export function buildTripMapSvg(days: TripOverviewDay[], opts: TripMapSvgOptions
   const metresPerPx = (EARTH_CIRCUMFERENCE_M * Math.cos(midLat)) / 360 / scale
 
   return wrapSvg(width, height,
-    `<rect width="${width}" height="${height}" fill="${SEA}"/>`
+    // The ground is one group so the dark export can recolour it without touching the route on top.
+    `<g class="trip-map-ground">`
+    + `<rect width="${width}" height="${height}" fill="${SEA}"/>`
     + `<g transform="translate(${round(offsetX)} ${round(offsetY)}) scale(${scale})"`
     + ` fill="${LAND}" stroke="${COAST}" stroke-width="1" vector-effect="non-scaling-stroke">`
     + land.map(d => `<path d="${d}"/>`).join('')
-    + `</g>`
+    + `</g></g>`
     + buildRouteOverlay(drawn, { project: px, width, height, metresPerPx, formatDistance: opts.formatDistance }))
 }
 

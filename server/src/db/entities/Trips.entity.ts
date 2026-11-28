@@ -59,6 +59,7 @@ export class Trips {
   cover_image?: string | null;
   is_archived?: number | null = 0;
   reminder_days?: number | null = 3;
+  cost_hidden_user_ids?: string | null;
   feed_token?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
@@ -139,6 +140,7 @@ export const TripsSchema = defineEntity({
     cover_image: p.text().nullable(),
     is_archived: p.integer().nullable(),
     reminder_days: p.integer().nullable(),
+    cost_hidden_user_ids: p.text().nullable().hidden(),
     feed_token: p.text().nullable(),
     created_at: p.type(DbTimestampType).nullable().defaultRaw(`CURRENT_TIMESTAMP`).index('idx_trips_created_at'),
     updated_at: p.type(DbTimestampType).nullable().defaultRaw(`CURRENT_TIMESTAMP`),

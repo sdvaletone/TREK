@@ -1,5 +1,6 @@
 import { emitPluginEvent, pluginEventMeta } from '../../plugin-event-sink';
 import { User } from '../../types';
+import { areCostsHiddenFrom, scrubReservationPayload } from '../budget/cost-visibility';
 import { ProcessStoreSlot } from '../common/process-store-slot';
 
 import { WebSocketServer, WebSocket } from 'ws';
@@ -287,7 +288,12 @@ export function broadcast(
     if (ws.readyState !== 1) continue; // WebSocket.OPEN === 1
     if (excludeNum && socketId.get(ws) === excludeNum) continue;
     if (onlyUserId != null && socketUser.get(ws)?.id !== onlyUserId) continue;
-    ws.send(JSON.stringify({ type: eventType, tripId, ...payload }));
+    // A member the owner hid costs from gets no cost updates either: the payload is the row.
+    const hidden = areCostsHiddenFrom(tripId, socketUser.get(ws)?.id);
+    if (hidden && eventType.startsWith('budget:')) continue;
+    // A booking carries its expense's price in its metadata; that goes too.
+    const body = hidden && eventType.startsWith('reservation') ? scrubReservationPayload(payload) : payload;
+    ws.send(JSON.stringify({ type: eventType, tripId, ...body }));
   }
 }
 

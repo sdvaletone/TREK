@@ -23,6 +23,9 @@ import {
   BudgetSettlementQueryDto,
 } from './budget.dto';
 import { BudgetService } from './budget.service';
+import { hiddenUserIdsOf, storeHiddenUserIds } from './cost-visibility';
+import { CostVisibilityGuard } from './cost-visibility.guard';
+import { EntityManager } from '@mikro-orm/core';
 import {
   Body,
   Controller,
@@ -60,13 +63,47 @@ import {
 // add @RequirePermission('budget_edit'), the same action string the service's canEdit
 // passes, so the HTTP and MCP paths cannot demand different rights. TripAddonGuard follows it:
 // a trip that has Costs off answers 404 "Costs addon is not enabled", data kept.
-@UseGuards(JwtAuthGuard, TripAccessGuard, TripAddonGuard)
+// CostVisibilityGuard then narrows that for a member the owner has hidden costs from.
+@UseGuards(JwtAuthGuard, TripAccessGuard, TripAddonGuard, CostVisibilityGuard)
 @RequireAddon(ADDON_IDS.BUDGET, 'Costs')
 export class BudgetController {
   constructor(
     private readonly budget: BudgetService,
     private readonly writes: BudgetWritesService,
+    private readonly em: EntityManager,
   ) {}
+
+  // Who the owner has hidden costs from. Owner only: it is the owner's setting, and a hidden
+  // member never gets this far (the guard refuses them first).
+  @Get('visibility')
+  async getVisibility(@CurrentUser() user: User, @Trip() trip: TripAccess, @Param('tripId') tripId: string) {
+    if (trip.user_id !== user.id) throw new HttpException({ error: 'No permission' }, 403);
+    return { hidden_user_ids: hiddenUserIdsOf(tripId) };
+  }
+
+  @Put('visibility')
+  async setVisibility(
+    @CurrentUser() user: User,
+    @Trip() trip: TripAccess,
+    @Param('tripId') tripId: string,
+    @Body() body: { hidden_user_ids?: unknown },
+  ) {
+    if (trip.user_id !== user.id) throw new HttpException({ error: 'No permission' }, 403);
+    if (!Array.isArray(body?.hidden_user_ids)) {
+      throw new HttpException({ error: 'hidden_user_ids must be an array' }, 400);
+    }
+    const wanted = body.hidden_user_ids.map(Number);
+    const members = (await this.em
+      .getConnection()
+      .execute('SELECT user_id FROM trip_members WHERE trip_id = ?', [Number(tripId)])) as Array<{ user_id: number }>;
+    const memberIds = new Set(members.map((m) => m.user_id));
+    // Only people on the trip can be hidden from it; the owner never can.
+    if (wanted.some((id) => !Number.isInteger(id) || !memberIds.has(id) || id === trip.user_id)) {
+      throw new HttpException({ error: 'hidden_user_ids must be members of the trip other than its owner' }, 400);
+    }
+    const stored = await storeHiddenUserIds(this.em, Number(tripId), trip.user_id, wanted);
+    return { hidden_user_ids: stored };
+  }
 
   @Get()
   async list(@CurrentUser() user: User, @Param('tripId') tripId: string) {

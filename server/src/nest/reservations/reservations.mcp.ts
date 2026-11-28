@@ -644,7 +644,7 @@ export class ReservationsMcp {
         }],
       };
     }
-    const reservations = await this.reservations.list(id);
+    const reservations = await this.reservations.list(id, ctx.userId);
     return {
       contents: [{
         uri: uri.href,

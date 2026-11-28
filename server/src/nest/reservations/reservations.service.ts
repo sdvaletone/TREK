@@ -11,6 +11,7 @@ import type { TrekWsPayload, TrekWsTripEventName } from '@trek/shared';
 import { RealtimeService } from '../realtime/realtime.service';
 import { PermissionsService } from '../permissions/permissions.service';
 import { ReservationsReadService, toTraveler } from './reservations-read.service';
+import { scrubReservationPrices } from '../budget/cost-visibility';
 import { keepMirroredPrice } from './reservation-metadata';
 import { endpointRows, groupDayPositions, groupEndpointsByReservation } from './reservations.helpers';
 import type { Reservation, User } from '../../types';
@@ -278,7 +279,7 @@ export class ReservationsService {
     });
   }
 
-  async list(tripId: string | number) {
+  async list(tripId: string | number, viewerUserId?: number) {
     // RS18. `ReservationRow`'s `status`/`type` are declared non-nullable
     // (every write path here always supplies a value — `status || 'pending'`
     // / `type || 'other'`, RS28/RS41) even though the physical columns are
@@ -306,7 +307,8 @@ export class ReservationsService {
       r.accommodation_id = r.accommodation_id == null ? null : Math.trunc(Number(r.accommodation_id));
     }
 
-    return reservations;
+    // A booking's mirrored price is a cost: a member the owner hid costs from does not get it.
+    return scrubReservationPrices(tripId, viewerUserId, reservations);
   }
 
   /**
@@ -339,7 +341,8 @@ export class ReservationsService {
     // Reservation dates and times are wall-clock values, so "now" is the
     // instance's local clock rather than UTC.
     const { date, time } = appClock();
-    return await this.reservationsRepo.listUpcomingForUser(userId, date, time, limit);
+    const rows = await this.reservationsRepo.listUpcomingForUser(userId, date, time, limit);
+    return rows.map((row) => scrubReservationPrices((row as { trip_id: number }).trip_id, userId, [row])[0]);
   }
 
   async getReservationWithJoins(id: string | number, tripId: string | number) {
