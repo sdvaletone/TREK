@@ -29,6 +29,7 @@ function open(overrides: Partial<PdfPreviewOptions> = {}) {
     showTransportNotes: true,
     hasTransportNotes: false,
     largeText: false,
+    dark: false,
     photos: true,
     overview: true,
     coordinates: true,
