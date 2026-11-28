@@ -20,6 +20,7 @@ import {
   BudgetCreateSettlementDto,
   BudgetUpdateSettlementDto,
   BudgetFreezeRatesDto,
+  BudgetVisibilityDto,
   BudgetSettlementQueryDto,
 } from './budget.dto';
 import { BudgetService } from './budget.service';
@@ -86,13 +87,10 @@ export class BudgetController {
     @CurrentUser() user: User,
     @Trip() trip: TripAccess,
     @Param('tripId') tripId: string,
-    @Body() body: { hidden_user_ids?: unknown },
+    @Body() body: BudgetVisibilityDto,
   ) {
     if (trip.user_id !== user.id) throw new HttpException({ error: 'No permission' }, 403);
-    if (!Array.isArray(body?.hidden_user_ids)) {
-      throw new HttpException({ error: 'hidden_user_ids must be an array' }, 400);
-    }
-    const wanted = body.hidden_user_ids.map(Number);
+    const wanted = body.hidden_user_ids;
     const members = (await this.em
       .getConnection()
       .execute('SELECT user_id FROM trip_members WHERE trip_id = ?', [Number(tripId)])) as Array<{ user_id: number }>;
