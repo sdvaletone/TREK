@@ -291,6 +291,12 @@ export const budgetVisibilityRequestSchema = z.object({
 });
 export type BudgetVisibilityRequest = z.infer<typeof budgetVisibilityRequestSchema>;
 
+/** Who the owner has hidden the costs from, as stored. */
+export const budgetVisibilityResponseSchema = z.object({
+  hidden_user_ids: z.array(z.number().int()),
+});
+export type BudgetVisibilityResponse = z.infer<typeof budgetVisibilityResponseSchema>;
+
 /** The rows the call froze, and the currencies no rate was found for. */
 export const budgetFreezeRatesResponseSchema = z.object({
   items: z.array(budgetItemSchema),

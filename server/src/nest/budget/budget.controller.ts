@@ -5,6 +5,7 @@ import { RequireAddon } from '../addons/require-addon.decorator';
 import { TripAddonGuard } from '../addons/trip-addon.guard';
 import { CurrentUser } from '../auth-core/current-user.decorator';
 import { JwtAuthGuard } from '../auth-core/jwt-auth.guard';
+import { ResponseContract } from '../common/response-contract';
 import { toRowId } from '../common/row-id';
 import { RequirePermission, TripAccessGuard } from '../permissions/trip-access.guard';
 import { Trip } from '../permissions/trip.decorator';
@@ -26,6 +27,7 @@ import {
 import { BudgetService } from './budget.service';
 import { hiddenUserIdsOf, storeHiddenUserIds } from './cost-visibility';
 import { CostVisibilityGuard } from './cost-visibility.guard';
+import { budgetVisibilityResponseSchema } from '@trek/shared';
 import { EntityManager } from '@mikro-orm/core';
 import {
   Body,
@@ -76,12 +78,14 @@ export class BudgetController {
 
   // Who the owner has hidden costs from. Owner only: it is the owner's setting, and a hidden
   // member never gets this far (the guard refuses them first).
+  @ResponseContract(budgetVisibilityResponseSchema)
   @Get('visibility')
   async getVisibility(@CurrentUser() user: User, @Trip() trip: TripAccess, @Param('tripId') tripId: string) {
     if (trip.user_id !== user.id) throw new HttpException({ error: 'No permission' }, 403);
     return { hidden_user_ids: hiddenUserIdsOf(tripId) };
   }
 
+  @ResponseContract(budgetVisibilityResponseSchema)
   @Put('visibility')
   async setVisibility(
     @CurrentUser() user: User,
