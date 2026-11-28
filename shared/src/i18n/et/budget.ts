@@ -225,6 +225,12 @@ const budget: TranslationStrings = {
     'Tšekkide üleslaadimiseks on vaja ühendust. Eemalda uued, et kulu võrguühenduseta salvestada, või salvesta, kui oled taas võrgus.',
   'costs.paymentQueued': 'Oled võrguühenduseta. Makse on salvestatud ja ilmub, kui TREK on taas võrgus.',
   'costs.confirm.deleteBodyReceipts': '"{name}" kustutatakse jäädavalt. Tema tšekifailid jäävad Failide alla alles.',
+  'costs.visibility.summaryAll': 'Kõik reisil osalejad näevad kulusid',
+  'costs.visibility.summaryHidden': 'Kulud on mõne liikme eest peidetud',
+  'costs.visibility.hint': 'Eemalda liikmelt linnuke, et peita selle reisi kulud tema eest: kulude sakk, kogusummad, broneeringute hinnad ja uuendused.',
+  'costs.visibility.saveFailed': 'Ei õnnestunud salvestada, kes kulusid näeb.',
+  'costs.visibility.hiddenTitle': 'Kulud on peidetud',
+  'costs.visibility.hiddenBody': 'Reisi omanik on selle reisi kulud sinu eest peitnud.',
 };
 
 export default budget;

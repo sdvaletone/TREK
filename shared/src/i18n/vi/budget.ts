@@ -214,6 +214,12 @@ const budget: TranslationStrings = {
   'costs.paymentQueued':
     'Bạn đang ngoại tuyến. Khoản thanh toán đã được lưu và sẽ hiện ra khi TREK trực tuyến trở lại.',
   'costs.confirm.deleteBodyReceipts': '"{name}" sẽ bị xóa vĩnh viễn. Các tệp biên lai của nó vẫn nằm trong Tệp.',
+  'costs.visibility.summaryAll': 'Mọi người trong chuyến đi đều xem được chi phí',
+  'costs.visibility.summaryHidden': 'Chi phí bị ẩn với một số thành viên',
+  'costs.visibility.hint': 'Bỏ chọn một thành viên để ẩn chi phí của chuyến đi này với họ: tab Chi phí, tổng số, giá đặt chỗ và các cập nhật.',
+  'costs.visibility.saveFailed': 'Không lưu được ai có thể xem chi phí.',
+  'costs.visibility.hiddenTitle': 'Chi phí đã bị ẩn',
+  'costs.visibility.hiddenBody': 'Chủ chuyến đi đã ẩn chi phí của chuyến đi này với bạn.',
 };
 
 export default budget;

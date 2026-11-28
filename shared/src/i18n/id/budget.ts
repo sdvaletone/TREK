@@ -214,5 +214,11 @@ const budget: TranslationStrings = {
     'Struk perlu koneksi untuk diunggah. Hapus struk baru untuk menyimpan pengeluaran secara offline, atau simpan saat kamu kembali online.',
   'costs.paymentQueued': 'Kamu sedang offline. Pembayaran sudah disimpan dan akan muncul begitu TREK kembali online.',
   'costs.confirm.deleteBodyReceipts': '"{name}" akan dihapus permanen. File struknya tetap ada di Berkas.',
+  'costs.visibility.summaryAll': 'Semua orang di perjalanan dapat melihat biaya',
+  'costs.visibility.summaryHidden': 'Biaya disembunyikan dari beberapa anggota',
+  'costs.visibility.hint': 'Hapus centang anggota untuk menyembunyikan biaya perjalanan ini darinya: tab Biaya, total, harga pemesanan, dan pembaruan.',
+  'costs.visibility.saveFailed': 'Gagal menyimpan siapa yang dapat melihat biaya.',
+  'costs.visibility.hiddenTitle': 'Biaya disembunyikan',
+  'costs.visibility.hiddenBody': 'Pemilik perjalanan menyembunyikan biaya perjalanan ini darimu.',
 };
 export default budget;

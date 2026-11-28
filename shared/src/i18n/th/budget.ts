@@ -212,6 +212,12 @@ const budget: TranslationStrings = {
     'การอัปโหลดใบเสร็จต้องใช้การเชื่อมต่อ ลบใบเสร็จใหม่ออกเพื่อบันทึกค่าใช้จ่ายแบบออฟไลน์ หรือบันทึกเมื่อกลับมาออนไลน์',
   'costs.paymentQueued': 'คุณออฟไลน์อยู่ การชำระเงินถูกบันทึกแล้วและจะแสดงเมื่อ TREK กลับมาออนไลน์',
   'costs.confirm.deleteBodyReceipts': '"{name}" จะถูกลบถาวร ไฟล์ใบเสร็จของรายการนี้ยังคงอยู่ในไฟล์',
+  'costs.visibility.summaryAll': 'ทุกคนในทริปสามารถดูค่าใช้จ่ายได้',
+  'costs.visibility.summaryHidden': 'ค่าใช้จ่ายถูกซ่อนจากสมาชิกบางคน',
+  'costs.visibility.hint': 'ยกเลิกการเลือกสมาชิกเพื่อซ่อนค่าใช้จ่ายของทริปนี้จากเขา: แท็บค่าใช้จ่าย ยอดรวม ราคาการจอง และการอัปเดต',
+  'costs.visibility.saveFailed': 'บันทึกว่าใครดูค่าใช้จ่ายได้ไม่สำเร็จ',
+  'costs.visibility.hiddenTitle': 'ค่าใช้จ่ายถูกซ่อนไว้',
+  'costs.visibility.hiddenBody': 'เจ้าของทริปซ่อนค่าใช้จ่ายของทริปนี้จากคุณ',
 };
 
 export default budget;

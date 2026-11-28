@@ -226,5 +226,11 @@ const budget: TranslationStrings = {
     'Belege brauchen zum Hochladen eine Verbindung. Entferne die neuen, um die Ausgabe offline zu speichern, oder speichere, sobald du wieder online bist.',
   'costs.paymentQueued': 'Du bist offline. Die Zahlung ist gespeichert und erscheint, sobald TREK wieder online ist.',
   'costs.confirm.deleteBodyReceipts': '"{name}" wird endgültig gelöscht. Die Belegdateien bleiben in Dateien erhalten.',
+  'costs.visibility.summaryAll': 'Alle auf der Reise sehen die Kosten',
+  'costs.visibility.summaryHidden': 'Die Kosten sind vor einigen Mitgliedern verborgen',
+  'costs.visibility.hint': 'Entferne bei einem Mitglied das Häkchen, um ihm die Kosten dieser Reise zu verbergen: den Tab Kosten, Summen, Buchungspreise und Aktualisierungen.',
+  'costs.visibility.saveFailed': 'Konnte nicht speichern, wer die Kosten sehen darf.',
+  'costs.visibility.hiddenTitle': 'Kosten sind verborgen',
+  'costs.visibility.hiddenBody': 'Der Besitzer der Reise hat dir die Kosten dieser Reise verborgen.',
 };
 export default budget;

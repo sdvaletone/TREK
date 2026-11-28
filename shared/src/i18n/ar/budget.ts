@@ -262,5 +262,11 @@ const budget: TranslationStrings = {
     'يحتاج رفع الإيصالات إلى اتصال. أزل الإيصالات الجديدة لحفظ المصروف دون اتصال، أو احفظ عندما تعود متصلاً.',
   'costs.paymentQueued': 'أنت غير متصل. تم حفظ الدفعة وستظهر عندما يعود TREK للاتصال.',
   'costs.confirm.deleteBodyReceipts': 'سيتم حذف "{name}" نهائيًا. تبقى ملفات إيصالاته في الملفات.',
+  'costs.visibility.summaryAll': 'يمكن لكل أفراد الرحلة رؤية التكاليف',
+  'costs.visibility.summaryHidden': 'التكاليف مخفية عن بعض الأعضاء',
+  'costs.visibility.hint': 'ألغِ تحديد عضو لإخفاء تكاليف هذه الرحلة عنه: تبويب التكاليف والإجماليات وأسعار الحجوزات والتحديثات.',
+  'costs.visibility.saveFailed': 'تعذّر حفظ من يمكنه رؤية التكاليف.',
+  'costs.visibility.hiddenTitle': 'التكاليف مخفية',
+  'costs.visibility.hiddenBody': 'أخفى مالك الرحلة تكاليف هذه الرحلة عنك.',
 };
 export default budget;

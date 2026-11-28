@@ -232,6 +232,12 @@ const budget: TranslationStrings = {
     'העלאת קבלות דורשת חיבור. הסירו את הקבלות החדשות כדי לשמור את ההוצאה במצב לא מקוון, או שמרו כשתחזרו לרשת.',
   'costs.paymentQueued': 'אתם במצב לא מקוון. התשלום נשמר ויופיע כש-TREK יחזור לרשת.',
   'costs.confirm.deleteBodyReceipts': '"{name}" יימחק לצמיתות. קובצי הקבלה שלו נשארים בקבצים.',
+  'costs.visibility.summaryAll': 'כל המשתתפים בטיול יכולים לראות את ההוצאות',
+  'costs.visibility.summaryHidden': 'ההוצאות מוסתרות מחלק מהחברים',
+  'costs.visibility.hint': 'בטלו את הסימון ליד חבר כדי להסתיר ממנו את הוצאות הטיול: לשונית ההוצאות, הסכומים, מחירי ההזמנות והעדכונים.',
+  'costs.visibility.saveFailed': 'לא ניתן היה לשמור מי יכול לראות את ההוצאות.',
+  'costs.visibility.hiddenTitle': 'ההוצאות מוסתרות',
+  'costs.visibility.hiddenBody': 'בעל הטיול הסתיר ממך את הוצאות הטיול.',
 };
 
 export default budget;
