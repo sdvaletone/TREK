@@ -41,16 +41,10 @@ export class CostsRpc {
 
   @PluginMethod('costs.getByTrip', { permission: 'db:read:costs' })
   async getByTrip(params: Record<string, unknown>, ctx: PluginRpcContext): Promise<unknown> {
-<<<<<<< HEAD
     return await this.guards.tripRead(params, ctx, async (userId) => {
       const tripId = rowIdParam(params.tripId, 'tripId');
       await this.requireBudgetAddon(tripId, userId);
-=======
-    return await this.guards.tripRead(params, ctx, async () => {
-      await this.requireBudgetAddon();
-      const tripId = num(params.tripId, 'tripId');
-      if (areCostsHiddenFrom(tripId, ctx.actingUserId)) throw new ForbiddenResource(`no access to the costs of trip ${tripId}`);
->>>>>>> 50a12e143 (Costs can be hidden per member; dark PDF map stops inverting the route)
+      if (areCostsHiddenFrom(tripId, userId)) throw new ForbiddenResource(`no access to the costs of trip ${tripId}`);
       return await this.budget.listBudgetItems(tripId);
     });
   }
