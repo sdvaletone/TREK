@@ -93,7 +93,7 @@ export default function CostsPanelGate({ tripId, tripMembers = [] }: Props) {
           >
             {hiddenIds.length > 0 ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
             {hiddenIds.length > 0
-              ? t('costs.visibility.summaryHidden', { count: hiddenIds.length })
+              ? t('costs.visibility.summaryHidden')
               : t('costs.visibility.summaryAll')}
           </button>
           {open && (
