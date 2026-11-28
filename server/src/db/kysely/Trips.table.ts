@@ -13,10 +13,10 @@ export interface TripsTable {
   cover_image: InsertOptional<string | null>;
   is_archived: InsertOptional<number | null>;
   reminder_days: InsertOptional<number | null>;
-  cost_hidden_user_ids: InsertOptional<string | null>;
   feed_token: InsertOptional<string | null>;
   created_at: InsertOptional<string | null>;
   updated_at: InsertOptional<string | null>;
   reminder_sent_for: InsertOptional<string | null>;
   costs_mode: InsertOptional<string>;
+  cost_hidden_user_ids: InsertOptional<string | null>;
 }

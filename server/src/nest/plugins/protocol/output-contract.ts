@@ -67,8 +67,9 @@ export const PLUGIN_ENTITY_CONTRACT = {
       'reminder_sent_for',
       'costs_mode',
     ],
-    // The sole credential of the anonymous calendar feed.
-    withheld: ['feed_token'],
+    // The sole credential of the anonymous calendar feed, and the owner's list of members the
+    // trip's costs are hidden from (a plugin acting for another member must not read it).
+    withheld: ['feed_token', 'cost_hidden_user_ids'],
     wholeRow: true,
     derived: ['day_count', 'place_count', 'is_owner', 'owner_username', 'shared_count'],
   },

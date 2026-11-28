@@ -59,12 +59,12 @@ export class Trips {
   cover_image?: string | null;
   is_archived?: number | null = 0;
   reminder_days?: number | null = 3;
-  cost_hidden_user_ids?: string | null;
   feed_token?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
   reminder_sent_for?: string | null;
   costs_mode: TTripsCostsMode & Opt = TripsCostsMode.SPLIT;
+  cost_hidden_user_ids?: string | null;
   assistant_attachments_collection = new Collection<AssistantAttachments>(this);
   assistant_threads_collection = new Collection<AssistantThreads>(this);
   budget_category_order_collection = new Collection<BudgetCategoryOrder>(this);
@@ -140,12 +140,12 @@ export const TripsSchema = defineEntity({
     cover_image: p.text().nullable(),
     is_archived: p.integer().nullable(),
     reminder_days: p.integer().nullable(),
-    cost_hidden_user_ids: p.text().nullable().hidden(),
     feed_token: p.text().nullable(),
     created_at: p.type(DbTimestampType).nullable().defaultRaw(`CURRENT_TIMESTAMP`).index('idx_trips_created_at'),
     updated_at: p.type(DbTimestampType).nullable().defaultRaw(`CURRENT_TIMESTAMP`),
     reminder_sent_for: p.text().nullable(),
     costs_mode: p.enum(() => TripsCostsMode).default('split'),
+    cost_hidden_user_ids: p.text().nullable(),
     assistant_attachments_collection: () => p.oneToMany(AssistantAttachments).mappedBy('trip').hidden(),
     assistant_threads_collection: () => p.oneToMany(AssistantThreads).mappedBy('trip').hidden(),
     budget_category_order_collection: () => p.oneToMany(BudgetCategoryOrder).mappedBy('trip').hidden(),
