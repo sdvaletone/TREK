@@ -247,5 +247,11 @@ const budget: TranslationStrings = {
     'Paragony wymagają połączenia do przesłania. Usuń nowe, aby zapisać wydatek offline, albo zapisz po powrocie online.',
   'costs.paymentQueued': 'Jesteś offline. Płatność została zapisana i pojawi się, gdy TREK znów będzie online.',
   'costs.confirm.deleteBodyReceipts': '"{name}" zostanie trwale usunięty. Pliki jego paragonów pozostaną w Plikach.',
+  'costs.visibility.summaryAll': 'Wszyscy w podróży widzą koszty',
+  'costs.visibility.summaryHidden': 'Koszty są ukryte przed niektórymi członkami',
+  'costs.visibility.hint': 'Odznacz członka, aby ukryć przed nim koszty tej podróży: kartę Koszty, sumy, ceny rezerwacji i aktualizacje.',
+  'costs.visibility.saveFailed': 'Nie udało się zapisać, kto widzi koszty.',
+  'costs.visibility.hiddenTitle': 'Koszty są ukryte',
+  'costs.visibility.hiddenBody': 'Właściciel podróży ukrył przed Tobą koszty tej podróży.',
 };
 export default budget;

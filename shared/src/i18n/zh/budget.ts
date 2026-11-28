@@ -210,5 +210,11 @@ const budget: TranslationStrings = {
   'costs.receiptsNeedConnection': '上传收据需要网络连接。移除新收据即可离线保存这笔支出，或在恢复联网后再保存。',
   'costs.paymentQueued': '你当前处于离线状态。付款已保存，TREK 恢复联网后就会显示。',
   'costs.confirm.deleteBodyReceipts': '“{name}”将被永久删除。其收据文件仍保留在“文件”中。',
+  'costs.visibility.summaryAll': '行程中的所有人都能看到费用',
+  'costs.visibility.summaryHidden': '部分成员看不到费用',
+  'costs.visibility.hint': '取消勾选某位成员，即可对其隐藏本行程的费用：费用标签页、合计、预订价格和更新。',
+  'costs.visibility.saveFailed': '无法保存谁可以查看费用。',
+  'costs.visibility.hiddenTitle': '费用已隐藏',
+  'costs.visibility.hiddenBody': '行程所有者已对你隐藏了本行程的费用。',
 };
 export default budget;

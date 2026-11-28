@@ -227,5 +227,11 @@ const budget: TranslationStrings = {
     'A nyugták feltöltéséhez kapcsolat kell. Távolítsd el az újakat, hogy offline mentsd a kiadást, vagy ments, amikor újra online vagy.',
   'costs.paymentQueued': 'Offline vagy. A fizetés el van mentve, és megjelenik, amint a TREK újra online lesz.',
   'costs.confirm.deleteBodyReceipts': 'A(z) "{name}" véglegesen törlődik. A nyugtafájlok a Fájlok között megmaradnak.',
+  'costs.visibility.summaryAll': 'Az utazás minden tagja láthatja a költségeket',
+  'costs.visibility.summaryHidden': 'A költségek el vannak rejtve néhány tag elől',
+  'costs.visibility.hint': 'Szüntesd meg egy tag jelölését, hogy elrejtsd előle az utazás költségeit: a Költségek fület, az összegeket, a foglalások árait és a frissítéseket.',
+  'costs.visibility.saveFailed': 'Nem sikerült elmenteni, hogy ki láthatja a költségeket.',
+  'costs.visibility.hiddenTitle': 'A költségek el vannak rejtve',
+  'costs.visibility.hiddenBody': 'Az utazás tulajdonosa elrejtette előled az utazás költségeit.',
 };
 export default budget;

@@ -213,5 +213,11 @@ const budget: TranslationStrings = {
     'レシートのアップロードには接続が必要です。オフラインで経費を保存するには新しいレシートを外すか、オンラインに戻ってから保存してください。',
   'costs.paymentQueued': 'オフラインです。支払いは保存され、TREK がオンラインに戻ると表示されます。',
   'costs.confirm.deleteBodyReceipts': '「{name}」は完全に削除されます。領収書のファイルは「ファイル」に残ります。',
+  'costs.visibility.summaryAll': '旅行のメンバー全員が費用を見られます',
+  'costs.visibility.summaryHidden': '一部のメンバーには費用が非表示です',
+  'costs.visibility.hint': 'メンバーのチェックを外すと、この旅行の費用がそのメンバーに表示されなくなります（費用タブ、合計、予約の価格、更新）。',
+  'costs.visibility.saveFailed': '費用を見られる人の設定を保存できませんでした。',
+  'costs.visibility.hiddenTitle': '費用は非表示です',
+  'costs.visibility.hiddenBody': '旅行のオーナーがこの旅行の費用をあなたに非表示にしています。',
 };
 export default budget;

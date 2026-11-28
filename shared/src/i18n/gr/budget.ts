@@ -228,5 +228,11 @@ const budget: TranslationStrings = {
   'costs.paymentQueued': 'Είσαι εκτός σύνδεσης. Η πληρωμή αποθηκεύτηκε και θα εμφανιστεί μόλις το TREK συνδεθεί ξανά.',
   'costs.confirm.deleteBodyReceipts':
     'Το "{name}" θα διαγραφεί οριστικά. Τα αρχεία αποδείξεών του παραμένουν στα Αρχεία.',
+  'costs.visibility.summaryAll': 'Όλοι στο ταξίδι μπορούν να βλέπουν τα έξοδα',
+  'costs.visibility.summaryHidden': 'Τα έξοδα είναι κρυμμένα από ορισμένα μέλη',
+  'costs.visibility.hint': 'Καταργήστε την επιλογή ενός μέλους για να του κρύψετε τα έξοδα αυτού του ταξιδιού: την καρτέλα Έξοδα, τα σύνολα, τις τιμές κρατήσεων και τις ενημερώσεις.',
+  'costs.visibility.saveFailed': 'Δεν ήταν δυνατή η αποθήκευση του ποιος μπορεί να βλέπει τα έξοδα.',
+  'costs.visibility.hiddenTitle': 'Τα έξοδα είναι κρυμμένα',
+  'costs.visibility.hiddenBody': 'Ο ιδιοκτήτης του ταξιδιού έχει κρύψει από εσάς τα έξοδα αυτού του ταξιδιού.',
 };
 export default budget;

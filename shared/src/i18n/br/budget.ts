@@ -225,5 +225,11 @@ const budget: TranslationStrings = {
     'Os recibos precisam de conexão para serem enviados. Remova os novos para salvar a despesa offline, ou salve quando estiver online de novo.',
   'costs.paymentQueued': 'Você está offline. O pagamento foi salvo e aparece quando o TREK voltar a ficar online.',
   'costs.confirm.deleteBodyReceipts': '"{name}" a vo dilamet da viken. Chom a ra e restroù fakturioù e Restroù.',
+  'costs.visibility.summaryAll': 'An holl dud er bluenn a c\'hall gwelet ar c\'houstoù',
+  'costs.visibility.summaryHidden': 'Kuzhet eo ar c\'houstoù ouzh darn eus an izili',
+  'costs.visibility.hint': 'Divarc\'hit un ezel evit kuzhat koustoù ar veaj dezhañ: ar c\'hevell Koustoù, an hollad, prizioù ar rakprenadennoù hag an hizivadennoù.',
+  'costs.visibility.saveFailed': 'N\'eus ket bet gallet enrollañ piv a c\'hall gwelet ar c\'houstoù.',
+  'costs.visibility.hiddenTitle': 'Kuzhet eo ar c\'houstoù',
+  'costs.visibility.hiddenBody': 'Perc\'henn ar veaj en deus kuzhet ar c\'houstoù ouzhit.',
 };
 export default budget;

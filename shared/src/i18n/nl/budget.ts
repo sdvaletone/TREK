@@ -228,5 +228,11 @@ const budget: TranslationStrings = {
   'costs.paymentQueued': 'Je bent offline. De betaling is opgeslagen en verschijnt zodra TREK weer online is.',
   'costs.confirm.deleteBodyReceipts':
     '"{name}" wordt definitief verwijderd. De bonbestanden blijven in Bestanden staan.',
+  'costs.visibility.summaryAll': 'Iedereen op de reis kan de kosten zien',
+  'costs.visibility.summaryHidden': 'De kosten zijn verborgen voor sommige leden',
+  'costs.visibility.hint': 'Vink een lid uit om de kosten van deze reis voor hem of haar te verbergen: het tabblad Kosten, totalen, boekingsprijzen en updates.',
+  'costs.visibility.saveFailed': 'Kon niet opslaan wie de kosten kan zien.',
+  'costs.visibility.hiddenTitle': 'Kosten zijn verborgen',
+  'costs.visibility.hiddenBody': 'De eigenaar van de reis heeft de kosten van deze reis voor jou verborgen.',
 };
 export default budget;

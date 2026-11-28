@@ -212,5 +212,11 @@ const budget: TranslationStrings = {
     '영수증을 업로드하려면 연결이 필요합니다. 오프라인으로 지출을 저장하려면 새 영수증을 제거하거나, 다시 온라인이 되면 저장하세요.',
   'costs.paymentQueued': '오프라인 상태입니다. 결제가 저장되었으며 TREK가 다시 온라인이 되면 표시됩니다.',
   'costs.confirm.deleteBodyReceipts': '"{name}"이(가) 영구적으로 삭제됩니다. 영수증 파일은 파일에 남습니다.',
+  'costs.visibility.summaryAll': '여행의 모든 구성원이 비용을 볼 수 있습니다',
+  'costs.visibility.summaryHidden': '일부 구성원에게는 비용이 숨겨져 있습니다',
+  'costs.visibility.hint': '구성원의 선택을 해제하면 이 여행의 비용이 그 구성원에게 숨겨집니다: 비용 탭, 합계, 예약 가격, 업데이트.',
+  'costs.visibility.saveFailed': '비용을 볼 수 있는 사람을 저장하지 못했습니다.',
+  'costs.visibility.hiddenTitle': '비용이 숨겨져 있습니다',
+  'costs.visibility.hiddenBody': '여행 소유자가 이 여행의 비용을 회원님에게 숨겼습니다.',
 };
 export default budget;

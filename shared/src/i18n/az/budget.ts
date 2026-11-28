@@ -247,6 +247,12 @@ const budget: TranslationStrings = {
     'Qəbzlərin yüklənməsi üçün bağlantı lazımdır. Xərci oflayn saxlamaq üçün yeni qəbzləri silin və ya yenidən onlayn olduqda saxlayın.',
   'costs.paymentQueued': 'Siz oflaynsınız. Ödəniş saxlanıldı və TREK yenidən onlayn olduqda görünəcək.',
   'costs.confirm.deleteBodyReceipts': '"{name}" həmişəlik silinəcək. Qəbz faylları Fayllarda qalır.',
+  'costs.visibility.summaryAll': 'Səyahətdəki hər kəs xərcləri görə bilər',
+  'costs.visibility.summaryHidden': 'Xərclər bəzi üzvlərdən gizlədilib',
+  'costs.visibility.hint': 'Bu səyahətin xərclərini üzvdən gizlətmək üçün onun işarəsini götürün: Xərclər tabı, yekunlar, rezervasiya qiymətləri və yeniləmələr.',
+  'costs.visibility.saveFailed': 'Xərcləri kimin görə biləcəyi yadda saxlanmadı.',
+  'costs.visibility.hiddenTitle': 'Xərclər gizlidir',
+  'costs.visibility.hiddenBody': 'Səyahətin sahibi bu səyahətin xərclərini sizdən gizlədib.',
 };
 
 export default budget;

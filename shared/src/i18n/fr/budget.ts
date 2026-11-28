@@ -229,5 +229,11 @@ const budget: TranslationStrings = {
     'Vous êtes hors ligne. Le paiement est enregistré et apparaîtra dès que TREK sera de nouveau en ligne.',
   'costs.confirm.deleteBodyReceipts':
     '« {name} » sera supprimé définitivement. Ses fichiers de justificatifs restent dans Fichiers.',
+  'costs.visibility.summaryAll': 'Tous les membres du voyage peuvent voir les dépenses',
+  'costs.visibility.summaryHidden': 'Les dépenses sont masquées pour certains membres',
+  'costs.visibility.hint': 'Décochez un membre pour lui masquer les dépenses de ce voyage : l\'onglet Dépenses, les totaux, les prix des réservations et les mises à jour.',
+  'costs.visibility.saveFailed': 'Impossible d\'enregistrer qui peut voir les dépenses.',
+  'costs.visibility.hiddenTitle': 'Les dépenses sont masquées',
+  'costs.visibility.hiddenBody': 'Le propriétaire du voyage vous a masqué les dépenses de ce voyage.',
 };
 export default budget;

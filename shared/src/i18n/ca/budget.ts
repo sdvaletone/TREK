@@ -226,6 +226,12 @@ const budget: TranslationStrings = {
   'costs.paymentQueued': "No tens connexió. El pagament s'ha desat i apareixerà quan TREK torni a estar en línia.",
   'costs.confirm.deleteBodyReceipts':
     '"{name}" se suprimirà definitivament. Els fitxers dels seus rebuts es queden a Fitxers.',
+  'costs.visibility.summaryAll': 'Tothom al viatge pot veure les despeses',
+  'costs.visibility.summaryHidden': 'Les despeses estan amagades a alguns membres',
+  'costs.visibility.hint': 'Desmarca un membre per amagar-li les despeses d\'aquest viatge: la pestanya Despeses, els totals, els preus de les reserves i les actualitzacions.',
+  'costs.visibility.saveFailed': 'No s\'ha pogut desar qui pot veure les despeses.',
+  'costs.visibility.hiddenTitle': 'Les despeses estan amagades',
+  'costs.visibility.hiddenBody': 'El propietari del viatge t\'ha amagat les despeses d\'aquest viatge.',
 };
 
 export default budget;

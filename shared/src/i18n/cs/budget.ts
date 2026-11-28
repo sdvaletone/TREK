@@ -235,5 +235,11 @@ const budget: TranslationStrings = {
     'Účtenky potřebují k nahrání připojení. Odeberte nové, abyste výdaj uložili offline, nebo uložte, až budete znovu online.',
   'costs.paymentQueued': 'Jste offline. Platba je uložená a zobrazí se, jakmile bude TREK znovu online.',
   'costs.confirm.deleteBodyReceipts': '"{name}" bude trvale smazáno. Soubory jeho účtenek zůstanou v Souborech.',
+  'costs.visibility.summaryAll': 'Všichni na cestě vidí náklady',
+  'costs.visibility.summaryHidden': 'Náklady jsou skryté před některými členy',
+  'costs.visibility.hint': 'Zrušte zaškrtnutí člena, aby se před ním skryly náklady této cesty: karta Náklady, součty, ceny rezervací a aktualizace.',
+  'costs.visibility.saveFailed': 'Nepodařilo se uložit, kdo vidí náklady.',
+  'costs.visibility.hiddenTitle': 'Náklady jsou skryté',
+  'costs.visibility.hiddenBody': 'Vlastník cesty před vámi skryl náklady této cesty.',
 };
 export default budget;

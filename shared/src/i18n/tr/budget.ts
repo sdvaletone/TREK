@@ -225,5 +225,11 @@ const budget: TranslationStrings = {
     'Fişlerin yüklenmesi için bağlantı gerekir. Harcamayı çevrimdışı kaydetmek için yenilerini kaldırın ya da tekrar çevrimiçi olduğunuzda kaydedin.',
   'costs.paymentQueued': 'Çevrimdışısınız. Ödeme kaydedildi ve TREK yeniden çevrimiçi olduğunda görünecek.',
   'costs.confirm.deleteBodyReceipts': '"{name}" kalıcı olarak silinecek. Fiş dosyaları Dosyalar içinde kalır.',
+  'costs.visibility.summaryAll': 'Gezideki herkes giderleri görebilir',
+  'costs.visibility.summaryHidden': 'Giderler bazı üyelerden gizlendi',
+  'costs.visibility.hint': 'Bu gezinin giderlerini bir üyeden gizlemek için onun işaretini kaldırın: Giderler sekmesi, toplamlar, rezervasyon fiyatları ve güncellemeler.',
+  'costs.visibility.saveFailed': 'Giderleri kimin görebileceği kaydedilemedi.',
+  'costs.visibility.hiddenTitle': 'Giderler gizli',
+  'costs.visibility.hiddenBody': 'Gezinin sahibi bu gezinin giderlerini sizden gizledi.',
 };
 export default budget;
