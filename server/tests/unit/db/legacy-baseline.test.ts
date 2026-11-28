@@ -120,6 +120,7 @@ const UNNUMBERED = [
   'Migration20200101046510_a_session_knows_its_provider_session',
   'Migration20200101046520_a_reset_link_belongs_to_the_address_it_was_sent_to',
   'Migration20200101046530_a_user_keeps_their_own_place_identities',
+  'Migration20200101046530_costs_can_be_hidden_from_trip_members',
   'Migration20200101046540_a_trip_links_its_collections',
   'Migration20200101046550_a_place_keeps_the_history_of_its_details',
   'Migration20200101046570_a_place_links_the_tours_and_bookings_it_is_about',

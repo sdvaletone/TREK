@@ -67,8 +67,10 @@ export const PLUGIN_ENTITY_CONTRACT = {
       'reminder_sent_for',
       'costs_mode',
     ],
-    // Keep the calendar credential and internal tag serialization out of the plugin API.
-    withheld: ['feed_token', 'tags_json'],
+    // Keep the calendar credential and internal tag serialization out of the plugin API, and the
+    // owner's list of members the trip's costs are hidden from (a plugin acting for another member
+    // must not read it).
+    withheld: ['feed_token', 'tags_json', 'cost_hidden_user_ids'],
     wholeRow: true,
     derived: ['day_count', 'place_count', 'is_owner', 'owner_username', 'shared_count', 'tags'],
   },
