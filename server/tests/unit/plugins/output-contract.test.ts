@@ -66,8 +66,8 @@ describe('the contract table', () => {
     expect(fields).toEqual([...contract.columns, ...contract.derived]);
   });
 
-  it('OUTCONTRACT-UNIT-004 a trip withholds its feed token and stored tag data', () => {
-    expect(contractOf('trip').withheld).toEqual(['feed_token', 'tags_json']);
+  it('OUTCONTRACT-UNIT-004 a trip withholds its feed token, stored tag data and cost visibility list, and a user exposes four fields', () => {
+    expect(contractOf('trip').withheld).toEqual(['feed_token', 'tags_json', 'cost_hidden_user_ids']);
     expect(pluginEntityFields('user')).toEqual(['id', 'username', 'display_name', 'avatar']);
   });
 
