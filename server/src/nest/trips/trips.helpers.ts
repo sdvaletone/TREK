@@ -30,7 +30,11 @@ export function assertTripSpan(startDate: string, endDate: string) {
  * reads the field (it is absent from client/ and shared/ entirely).
  */
 export function withoutFeedToken<T>(row: T): T {
-  if (row && typeof row === 'object') delete (row as { feed_token?: unknown }).feed_token;
+  if (row && typeof row === 'object') {
+    delete (row as { feed_token?: unknown }).feed_token;
+    // The owner's list of members costs are hidden from is not for the other members.
+    delete (row as { cost_hidden_user_ids?: unknown }).cost_hidden_user_ids;
+  }
   return row;
 }
 
