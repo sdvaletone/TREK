@@ -1353,6 +1353,8 @@ export const airportsApi = {
 
 export const budgetApi = {
   list: (tripId: number | string) => apiClient.get(`/trips/${tripId}/budget`).then(r => r.data),
+  getVisibility: (tripId: number | string) => apiClient.get(`/trips/${tripId}/budget/visibility`).then(r => r.data),
+  setVisibility: (tripId: number | string, hiddenUserIds: number[]) => apiClient.put(`/trips/${tripId}/budget/visibility`, { hidden_user_ids: hiddenUserIds }).then(r => r.data),
   create: (tripId: number | string, data: BudgetCreateItemRequest) => apiClient.post(`/trips/${tripId}/budget`, data).then(r => r.data),
   update: (tripId: number | string, id: number, data: BudgetUpdateItemRequest) => apiClient.put(`/trips/${tripId}/budget/${id}`, data).then(r => r.data),
   delete: (tripId: number | string, id: number) => apiClient.delete(`/trips/${tripId}/budget/${id}`).then(r => r.data),

@@ -31,6 +31,7 @@ import { BUDGET_ITEM_TICKET, RESERVATION_METADATA } from '../../db/json-columns'
 import { decodeJson, decodeJsonResult, encodeJson } from '../../utils/json-column';
 import { DomainError } from '../common/domain-error';
 import { GUEST_HAS_PAYMENTS, shareAfterLeaving } from './budget-departure.helpers';
+import { areCostsHiddenFrom } from './cost-visibility';
 import { applyTransfer, customSplitCents, isFrozenRate, NOT_FROZEN_RATE, settlementFx, summaryShareCents, sumMoney, tripConverter } from './budget-money.helpers';
 
 type Trip = TripAccess;
@@ -116,6 +117,10 @@ export class BudgetService {
     // Plan 4 Task 2 — canAccessTrip's own DatabaseService delegation is
     // gone: this reuses the TripsRepository already injected for other
     // reads and calls findAccessible.
+    //
+    // Every Costs MCP tool and the cost writes come through here, so a member the owner hid
+    // costs from is answered exactly as someone with no access to the trip.
+    if (areCostsHiddenFrom(tripId, userId)) return undefined;
     return await this.tripsRepo.findAccessible(tripId, userId);
   }
 

@@ -45,7 +45,7 @@ export class ReservationsController {
 
   @Get()
   async list(@CurrentUser() user: User, @Param('tripId') tripId: string) {
-    return { reservations: await this.reservations.list(tripId) };
+    return { reservations: await this.reservations.list(tripId, user.id) };
   }
 
   @RequirePermission('reservation_edit')

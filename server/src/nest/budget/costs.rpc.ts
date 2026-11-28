@@ -8,6 +8,7 @@ import { RealtimeService } from '../realtime/realtime.service';
 import { TripAccessService } from '../trip-membership/trip-access.service';
 import { TripMembershipService } from '../trip-membership/trip-membership.service';
 import { BudgetService } from './budget.service';
+import { areCostsHiddenFrom } from './cost-visibility';
 import { budgetCreateItemRequestSchema, budgetUpdateItemRequestSchema } from '@trek/shared';
 
 /** Costs are budget items, and the app edits them under 'budget_edit'. */
@@ -40,9 +41,16 @@ export class CostsRpc {
 
   @PluginMethod('costs.getByTrip', { permission: 'db:read:costs' })
   async getByTrip(params: Record<string, unknown>, ctx: PluginRpcContext): Promise<unknown> {
+<<<<<<< HEAD
     return await this.guards.tripRead(params, ctx, async (userId) => {
       const tripId = rowIdParam(params.tripId, 'tripId');
       await this.requireBudgetAddon(tripId, userId);
+=======
+    return await this.guards.tripRead(params, ctx, async () => {
+      await this.requireBudgetAddon();
+      const tripId = num(params.tripId, 'tripId');
+      if (areCostsHiddenFrom(tripId, ctx.actingUserId)) throw new ForbiddenResource(`no access to the costs of trip ${tripId}`);
+>>>>>>> 50a12e143 (Costs can be hidden per member; dark PDF map stops inverting the route)
       return await this.budget.listBudgetItems(tripId);
     });
   }
@@ -63,7 +71,10 @@ export class CostsRpc {
     // Sequential, not Promise.all: the legacy flatMap read each trip's items one
     // after the other, in id order, and the output order is the contract here.
     const items: unknown[] = [];
-    for (const id of tripIds) items.push(...(await this.budget.listBudgetItems(id)));
+    for (const id of tripIds) {
+      if (areCostsHiddenFrom(id, ctx.actingUserId)) continue;
+      items.push(...(await this.budget.listBudgetItems(id)));
+    }
     return items;
   }
 
@@ -144,6 +155,7 @@ export class CostsRpc {
   /** Trip access plus budget_edit, with the cost-specific refusal message. */
   private async requireCostEdit(tripId: number, userId: number): Promise<void> {
     if (!(await this.trips.findAccessible(tripId, userId))) throw new ForbiddenResource(`no access to trip ${tripId}`);
+    if (areCostsHiddenFrom(tripId, userId)) throw new ForbiddenResource(`no access to the costs of trip ${tripId}`);
     if (!(await this.guards.canEditAs(BUDGET_EDIT_ACTION, tripId, userId))) {
       throw new ForbiddenResource(`no permission to edit costs on trip ${tripId}`);
     }

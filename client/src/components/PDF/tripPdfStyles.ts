@@ -81,7 +81,13 @@ export function tripPdfCss(): string {
   .pdf-dark .cover { --paper: #ffffff; }
   /* The route map is drawn on light land and sea: invert it, then turn the hue back to keep the route colours. */
   .pdf-dark .doc-end img { filter: brightness(0) invert(1); }
-  .pdf-dark .trip-map-svg { filter: invert(0.92) hue-rotate(180deg); }
+  /* Only the ground is darkened: filtering the whole svg inverted the route colours too, which is
+     what made the dark map muddy. The second basemap (a minimal style) is the one that is inverted;
+     without it the first one is, as before. */
+  .trip-map-ground-alt { display: none; }
+  .pdf-dark .trip-map-ground, .pdf-dark .trip-map-ground-alt { filter: invert(0.92) hue-rotate(180deg) brightness(1.05); }
+  .pdf-dark .trip-map-ground-alt { display: inline; }
+  .pdf-dark .trip-map-svg:has(.trip-map-ground-alt) .trip-map-ground { display: none; }
 
   @page { size: A4; margin: 12mm 0 14mm; }
   @page :first { margin: 0; }

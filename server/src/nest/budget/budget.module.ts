@@ -23,8 +23,10 @@ import { BudgetService } from './budget.service';
 import { CostsRpc } from './costs.rpc';
 import { ExchangeRatesRpc } from './exchange-rates.rpc';
 import { ExchangeRatesService } from './exchange-rates.service';
+import { loadCostVisibility } from './cost-visibility';
+import { EntityManager } from '@mikro-orm/core';
 import { MikroOrmModule } from '@mikro-orm/nestjs';
-import { Module } from '@nestjs/common';
+import { Module, type OnModuleInit } from '@nestjs/common';
 
 /** Budget domain (S4 — Phase 2 trip sub-domain). Registered in AppModule.
  *  BudgetMcp carries the decorator-registered MCP tools + resources,
@@ -73,4 +75,11 @@ import { Module } from '@nestjs/common';
   // ReservationsService, BookingImportService).
   exports: [BudgetService, ExchangeRatesService],
 })
-export class BudgetModule {}
+export class BudgetModule implements OnModuleInit {
+  constructor(private readonly em: EntityManager) {}
+
+  /** The WebSocket fan-out reads who is hidden from a map, so it is filled once at start-up. */
+  async onModuleInit(): Promise<void> {
+    await loadCostVisibility(this.em);
+  }
+}

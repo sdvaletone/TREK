@@ -36,12 +36,45 @@ export interface TripMapImageOptions {
 
 const EARTH_CIRCUMFERENCE_M = 40075016.686
 
+/**
+ * The basemap the dark export darkens. OpenFreeMap has no dark style, and inverting a
+ * busy one (Liberty's forest texture, coloured roads) is what made the dark map muddy.
+ * Positron is near-monochrome, so inverted it reads as a clean dark map.
+ */
+const DARK_SOURCE_STYLE = 'https://tiles.openfreemap.org/styles/positron'
+
+interface Basemap {
+  png: string
+  project: (lat: number, lng: number) => [number, number]
+  metresPerPx: number
+}
+
 export async function renderTripMapImage(
   days: TripOverviewDay[],
   opts: TripMapImageOptions,
 ): Promise<string | null> {
   const { width, height } = opts
   const drawn = days.filter(d => [...d.lines, ...(d.tourLines ?? [])].some(line => line.length > 1))
+  const light = await renderBasemap(drawn, opts, opts.style)
+  if (!light) return null
+  // Best-effort: with no second render the dark export darkens the light basemap instead.
+  const dark = opts.style === DARK_SOURCE_STYLE ? null : await renderBasemap(drawn, opts, DARK_SOURCE_STYLE)
+  const { project, metresPerPx } = light
+
+  return wrapSvg(width, height,
+    `<image class="trip-map-ground" href="${light.png}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none"/>`
+    + (dark
+      ? `<image class="trip-map-ground-alt" href="${dark.png}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none"/>`
+      : '')
+    + buildRouteOverlay(drawn, { project, width, height, metresPerPx, formatDistance: opts.formatDistance }))
+}
+
+async function renderBasemap(
+  drawn: TripOverviewDay[],
+  opts: TripMapImageOptions,
+  style: string | null | undefined,
+): Promise<Basemap | null> {
+  const { width, height } = opts
   const points = drawn.flatMap(d => [...d.lines, ...(d.tourLines ?? [])].flat())
   if (points.length < 2 || !hasWebGL()) return null
 
@@ -64,7 +97,7 @@ export async function renderTripMapImage(
 
     const instance = buildGlMap(() => new gl.Map({
       container: box,
-      style: normalizeStyleForProvider('maplibre-gl', opts.style),
+      style: normalizeStyleForProvider('maplibre-gl', style),
       bounds,
       fitBoundsOptions: { padding: 42, animate: false },
       interactive: false,
@@ -101,9 +134,7 @@ export async function renderTripMapImage(
     const png = instance.getCanvas().toDataURL('image/png')
     if (!png.startsWith('data:image/png')) return null
 
-    return wrapSvg(width, height,
-      `<image href="${png}" x="0" y="0" width="${width}" height="${height}" preserveAspectRatio="none"/>`
-      + buildRouteOverlay(drawn, { project, width, height, metresPerPx, formatDistance: opts.formatDistance }))
+    return { png, project, metresPerPx }
   } catch (err) {
     console.warn('[tripPdfMap] the basemap could not be rendered; falling back to outlines', err)
     return null

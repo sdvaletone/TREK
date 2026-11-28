@@ -108,7 +108,7 @@ export class ReservationsReadMcp {
   async listReservations({ tripId, kinds, dayId }: ListReservationsRequest, ctx: McpContext) {
     if (!(await this.reservations.verifyTripAccess(tripId, ctx.userId))) return noAccess();
     const wanted = new Set<ReservationReadKind>(kinds ?? ['transport', 'booking']);
-    const reservations = (await this.reservations.list(tripId)).flatMap((row) => {
+    const reservations = (await this.reservations.list(tripId, ctx.userId)).flatMap((row) => {
       const { metadata, ...rest } = row;
       const details = bookingDetails(metadata);
       if (!wanted.has(kindOf(row))) return [];
