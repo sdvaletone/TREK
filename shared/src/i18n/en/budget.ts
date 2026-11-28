@@ -225,11 +225,11 @@ const budget: TranslationStrings = {
     'Receipts need a connection to upload. Remove the new ones to save the expense offline, or save once you are back online.',
   'costs.paymentQueued': 'You are offline. The payment is saved and shows up once TREK is back online.',
   'costs.visibility.summaryAll': 'Everyone on the trip can see costs',
-  'costs.visibility.summaryHidden': 'Costs are hidden from {count} member(s)',
-  'costs.visibility.hint': 'Untick a member to hide this trip's costs from them: the Costs tab, totals, booking prices and updates.',
+  'costs.visibility.summaryHidden': 'Costs are hidden from some members',
+  'costs.visibility.hint': 'Untick a member to hide the costs of this trip from them: the Costs tab, totals, booking prices and updates.',
   'costs.visibility.saveFailed': 'Could not save who can see costs.',
   'costs.visibility.hiddenTitle': 'Costs are hidden',
-  'costs.visibility.hiddenBody': 'The trip owner has hidden this trip's costs from you.',
+  'costs.visibility.hiddenBody': 'The trip owner has hidden the costs of this trip from you.',
   'costs.confirm.deleteBodyReceipts': '"{name}" will be permanently deleted. Its receipt files stay in Files.',
 };
 
