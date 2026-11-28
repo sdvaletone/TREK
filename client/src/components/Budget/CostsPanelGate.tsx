@@ -74,7 +74,7 @@ export default function CostsPanelGate({ tripId, tripMembers = [] }: Props) {
       <div role="status" style={{ maxWidth: 520, margin: '64px auto', padding: 24, textAlign: 'center', color: 'var(--text-muted)' }}>
         <EyeOff size={28} aria-hidden style={{ marginBottom: 12 }} />
         <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginBottom: 6 }}>{t('costs.visibility.hiddenTitle')}</div>
-        <div style={{ fontSize: 14 }}>{t('costs.visibility.hiddenBody')}</div>
+        <div className="text-body">{t('costs.visibility.hiddenBody')}</div>
       </div>
     )
   }
@@ -89,7 +89,8 @@ export default function CostsPanelGate({ tripId, tripMembers = [] }: Props) {
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'none', border: 0, cursor: 'pointer', color: 'var(--text-muted)', fontFamily: 'inherit', fontSize: 13, padding: 0 }}
+            className="text-caption"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'none', border: 0, cursor: 'pointer', color: 'var(--text-muted)', fontFamily: 'inherit', padding: 0 }}
           >
             {hiddenIds.length > 0 ? <EyeOff size={14} aria-hidden /> : <Eye size={14} aria-hidden />}
             {hiddenIds.length > 0
@@ -98,11 +99,11 @@ export default function CostsPanelGate({ tripId, tripMembers = [] }: Props) {
           </button>
           {open && (
             <div style={{ marginTop: 8, padding: 12, borderRadius: 10, border: '1px solid var(--border-faint)', background: 'var(--bg-card)' }}>
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{t('costs.visibility.hint')}</div>
+              <div className="text-caption" style={{ color: 'var(--text-muted)', marginBottom: 8 }}>{t('costs.visibility.hint')}</div>
               {others.map((m) => {
                 const canSee = !hiddenIds.includes(m.id)
                 return (
-                  <label key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', fontSize: 14, color: 'var(--text-primary)', cursor: 'pointer' }}>
+                  <label className="text-body" key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', color: 'var(--text-primary)', cursor: 'pointer' }}>
                     <input type="checkbox" checked={canSee} onChange={() => toggle(m.id)} />
                     <span>{m.username}</span>
                   </label>
