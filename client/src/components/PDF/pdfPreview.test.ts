@@ -24,7 +24,6 @@ function open(overrides: Partial<PdfPreviewOptions> = {}) {
     html: '<html><body>plan</body></html>',
     title: 'Lisbon',
     tripId: 9,
-    dark: false,
     tr,
     breaksPerDay: true,
     showTransportNotes: true,
