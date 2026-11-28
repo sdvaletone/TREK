@@ -285,6 +285,12 @@ export const budgetFreezeRatesRequestSchema = z.object({
 });
 export type BudgetFreezeRatesRequest = z.infer<typeof budgetFreezeRatesRequestSchema>;
 
+/** The members of a trip its owner hides the costs from. The owner is never one of them. */
+export const budgetVisibilityRequestSchema = z.object({
+  hidden_user_ids: z.array(z.number().int().positive()),
+});
+export type BudgetVisibilityRequest = z.infer<typeof budgetVisibilityRequestSchema>;
+
 /** The rows the call froze, and the currencies no rate was found for. */
 export const budgetFreezeRatesResponseSchema = z.object({
   items: z.array(budgetItemSchema),

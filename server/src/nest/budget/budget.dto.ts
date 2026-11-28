@@ -9,6 +9,7 @@ import {
   budgetCreateSettlementRequestSchema,
   budgetUpdateSettlementRequestSchema,
   budgetFreezeRatesRequestSchema,
+  budgetVisibilityRequestSchema,
   budgetSettlementQuerySchema,
 } from '@trek/shared';
 
@@ -30,5 +31,6 @@ export class BudgetReorderCategoriesDto extends createZodDto(budgetReorderCatego
 export class BudgetCreateSettlementDto extends createZodDto(budgetCreateSettlementRequestSchema) {}
 export class BudgetUpdateSettlementDto extends createZodDto(budgetUpdateSettlementRequestSchema) {}
 export class BudgetFreezeRatesDto extends createZodDto(budgetFreezeRatesRequestSchema) {}
+export class BudgetVisibilityDto extends createZodDto(budgetVisibilityRequestSchema) {}
 /** GET …/settlement query (`base`, and `base_rate` coerced from the query string). */
 export class BudgetSettlementQueryDto extends createZodDto(budgetSettlementQuerySchema) {}
