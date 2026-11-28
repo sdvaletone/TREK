@@ -22,6 +22,7 @@ export interface TripDatabaseRow {
   cover_image: string | null;
   is_archived: number | null;
   reminder_days: number | null;
+  cost_hidden_user_ids: string | null;
   feed_token: string | null;
   created_at: string | null;
   updated_at: string | null;

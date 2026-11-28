@@ -24,8 +24,10 @@ export interface TripAccess {
  * Kysely equivalent, never a JS strip) — see `TripsRepository
  * .tripSelectQuery`'s docstring.
  */
-export interface TripSelectRow extends Omit<TripRawRow, 'feed_token'> {
+export interface TripSelectRow extends Omit<TripRawRow, 'feed_token' | 'cost_hidden_user_ids'> {
   feed_token: null;
+  /** Who the owner hid costs from: owner-only data, blanked here like the feed token. */
+  cost_hidden_user_ids: null;
   day_count: number;
   place_count: number;
   is_owner: number;
@@ -361,6 +363,7 @@ export class TripsRepository extends TrekRepository<Trips> {
       .selectAll('t')
       .select((eb) => [
         eb.val<string | null>(null).as('feed_token'),
+        eb.val<string | null>(null).as('cost_hidden_user_ids'),
         eb.selectFrom('days as d').select((eb2) => eb2.fn.countAll<number>().as('c')).whereRef('d.trip_id', '=', 't.id').as('day_count'),
         eb.selectFrom('places as p').select((eb2) => eb2.fn.countAll<number>().as('c')).whereRef('p.trip_id', '=', 't.id').as('place_count'),
         eb.case().when('t.user_id', '=', user_id).then(1).else(0).end().as('is_owner'),
