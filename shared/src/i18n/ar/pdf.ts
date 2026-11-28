@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'فاصل صفحة لكل يوم',
   'pdf.transportNotes': 'ملاحظات التنقل',
   'pdf.largeText': 'نص كبير',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'الوضع الداكن',
   'pdf.mapTitle': 'نظرة عامة على المسار',
   'pdf.distanceLabel': 'المسافة',
   'pdf.mapCredit': 'حدود الدول: geoBoundaries (CC BY 4.0)',

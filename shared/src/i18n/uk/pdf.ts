@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Розрив сторінки для кожного дня',
   'pdf.transportNotes': 'Нотатки до транспорту',
   'pdf.largeText': 'Великий текст',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Темний режим',
   'pdf.mapTitle': 'Огляд маршруту',
   'pdf.distanceLabel': 'Відстань',
   'pdf.mapCredit': 'Контури країн: geoBoundaries (CC BY 4.0)',

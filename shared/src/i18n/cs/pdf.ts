@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Zalomení stránky pro každý den',
   'pdf.transportNotes': 'Poznámky k dopravě',
   'pdf.largeText': 'Velké písmo',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Tmavý režim',
   'pdf.mapTitle': 'Přehled trasy',
   'pdf.distanceLabel': 'Vzdálenost',
   'pdf.mapCredit': 'Obrysy zemí: geoBoundaries (CC BY 4.0)',

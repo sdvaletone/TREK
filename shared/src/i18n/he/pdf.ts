@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'מעבר עמוד לכל יום',
   'pdf.transportNotes': 'הערות תחבורה',
   'pdf.largeText': 'טקסט גדול',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'מצב כהה',
   'pdf.mapTitle': 'סקירת המסלול',
   'pdf.distanceLabel': 'מרחק',
   'pdf.mapCredit': 'גבולות מדינות: geoBoundaries ‏(CC BY 4.0)',

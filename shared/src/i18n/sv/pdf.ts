@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Sidbrytning per dag',
   'pdf.transportNotes': 'Anteckningar om transporter',
   'pdf.largeText': 'Stor text',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Mörkt läge',
   'pdf.mapTitle': 'Ruttöversikt',
   'pdf.distanceLabel': 'Sträcka',
   'pdf.mapCredit': 'Landskonturer: geoBoundaries (CC BY 4.0)',

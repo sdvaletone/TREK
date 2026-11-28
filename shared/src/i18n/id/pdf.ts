@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Pemisah halaman per hari',
   'pdf.transportNotes': 'Catatan transportasi',
   'pdf.largeText': 'Teks besar',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Mode gelap',
   'pdf.mapTitle': 'Ringkasan rute',
   'pdf.distanceLabel': 'Jarak',
   'pdf.mapCredit': 'Garis batas negara: geoBoundaries (CC BY 4.0)',

@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Oldaltörés naponta',
   'pdf.transportNotes': 'Közlekedési jegyzetek',
   'pdf.largeText': 'Nagy betűméret',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Sötét mód',
   'pdf.mapTitle': 'Útvonal áttekintése',
   'pdf.distanceLabel': 'Távolság',
   'pdf.mapCredit': 'Országhatárok: geoBoundaries (CC BY 4.0)',
