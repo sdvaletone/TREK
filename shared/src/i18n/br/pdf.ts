@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Quebra de página por dia',
   'pdf.transportNotes': 'Notas de transporte',
   'pdf.largeText': 'Texto grande',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Mod teñval',
   'pdf.mapTitle': 'Visão geral da rota',
   'pdf.distanceLabel': 'Distância',
   'pdf.mapCredit': 'Contornos dos países: geoBoundaries (CC BY 4.0)',

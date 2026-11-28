@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': '날짜별 페이지 나누기',
   'pdf.transportNotes': '교통편 메모',
   'pdf.largeText': '큰 글씨',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': '다크 모드',
   'pdf.mapTitle': '경로 개요',
   'pdf.distanceLabel': '거리',
   'pdf.mapCredit': '국가 윤곽: geoBoundaries (CC BY 4.0)',

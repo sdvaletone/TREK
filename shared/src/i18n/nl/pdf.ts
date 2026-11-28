@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Pagina-einde per dag',
   'pdf.transportNotes': 'Notities bij vervoer',
   'pdf.largeText': 'Grote tekst',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Donkere modus',
   'pdf.mapTitle': 'Routeoverzicht',
   'pdf.distanceLabel': 'Afstand',
   'pdf.mapCredit': 'Landcontouren: geoBoundaries (CC BY 4.0)',

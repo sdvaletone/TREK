@@ -12,7 +12,7 @@ const pdf: TranslationStrings = {
   'pdf.pageBreakPerDay': 'Ngắt trang cho mỗi ngày',
   'pdf.transportNotes': 'Ghi chú phương tiện',
   'pdf.largeText': 'Chữ lớn',
-  'pdf.darkMode': 'Dark mode', // en-fallback
+  'pdf.darkMode': 'Chế độ tối',
   'pdf.mapTitle': 'Tổng quan lộ trình',
   'pdf.distanceLabel': 'Quãng đường',
   'pdf.mapCredit': 'Đường viền quốc gia: geoBoundaries (CC BY 4.0)',
