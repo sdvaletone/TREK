@@ -133,6 +133,7 @@ describe('openPdfPreview', () => {
     expect(ids).toEqual([
       'pdf-daybreak-toggle',
       'pdf-large-text-toggle',
+      'pdf-dark-toggle',
       'pdf-overview-toggle',
       'pdf-photos-toggle',
       'pdf-coordinates-toggle',

@@ -1,3 +1,4 @@
+import type { EntityManager } from '@mikro-orm/core';
 import { BudgetWritesService } from '../../../src/nest/budget/budget-writes.service';
 import { BudgetController as RouteBudgetController } from '../../../src/nest/budget/budget.controller';
 import { BudgetService } from '../../../src/nest/budget/budget.service';
@@ -17,7 +18,7 @@ const trip = { id: 5, user_id: 1 };
 /** Every route but the create, over the service mock alone. */
 class BudgetController extends RouteBudgetController {
   constructor(svc: BudgetService) {
-    super(svc, {} as BudgetWritesService);
+    super(svc, {} as BudgetWritesService, {} as EntityManager);
   }
 }
 
@@ -36,7 +37,7 @@ async function createRoute(svc: BudgetService) {
       { provide: RealtimeService, useValue: realtime },
     ],
   }).compile();
-  return { route: new RouteBudgetController(svc, moduleRef.get(BudgetWritesService)), realtime };
+  return { route: new RouteBudgetController(svc, moduleRef.get(BudgetWritesService), {} as EntityManager), realtime };
 }
 
 function makeService(overrides: Partial<BudgetService> = {}): BudgetService {
