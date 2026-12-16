@@ -17,7 +17,7 @@ Branches: `nerv/5.2.2-dark-pdf` (nerv.1), `nerv/5.2.2-costs-visibility-dark-map`
 
 1. Branch from the upstream release tag as `nerv/<upstream>-<topic>` and commit the change.
 2. Tag it `<upstream>-nerv.N` (for example `5.2.2-nerv.3`) and push the tag.
-3. Bump `svc_trek_fork_tag` in NERV and deploy `svc_trek`. Never track a moving branch.
+3. In NERV, bump `svc_trek_fork_tag` and `svc_trek_image` (`ansible/roles/svc_trek/defaults/main.yml`) and `image` in `docker/nuc/trek/docker-compose.yml` to the new tag, then deploy `svc_trek`. The role skips the build if the image already exists. Never track a moving branch.
 
 ## Related
 
